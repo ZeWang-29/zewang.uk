@@ -16,6 +16,23 @@
   --label-w: 168px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
+
+  /* arrows drawn as masks, not font glyphs — iOS swaps ↗ for a colour emoji */
+  --arrow-out: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'><path d='M3.25 8.75 8.5 3.5M4.5 3.5h4v4'/></svg>");
+  --arrow-down: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'><path d='M6 2.25v7.25M3.25 6.75 6 9.5l2.75-2.75'/></svg>");
+}
+
+.glyph {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  background-color: currentColor;
+  -webkit-mask: var(--arrow-out) center / contain no-repeat;
+  mask: var(--arrow-out) center / contain no-repeat;
+}
+.glyph.down {
+  -webkit-mask-image: var(--arrow-down);
+  mask-image: var(--arrow-down);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -113,14 +130,15 @@ a { color: inherit; text-decoration: none; }
 .title a { transition: color 0.3s ease; }
 .title a:hover, .title a:focus-visible { color: #4a4945; outline: none; }
 .title a::after {
-  content: "\2197";
+  content: "";
   display: inline-block;
-  margin-left: 0.25em;
-  font-family: var(--sans);
-  font-size: 0.62em;
-  font-weight: 400;
-  vertical-align: 0.32em;
-  color: var(--ink-3);
+  width: 0.46em;
+  height: 0.46em;
+  margin-left: 0.3em;
+  vertical-align: 0.42em;
+  background-color: var(--ink-3);
+  -webkit-mask: var(--arrow-out) center / contain no-repeat;
+  mask: var(--arrow-out) center / contain no-repeat;
   opacity: 0;
   transform: translate(-3px, 3px);
   transition: opacity 0.3s ease, transform 0.35s var(--ease);
@@ -214,7 +232,7 @@ a { color: inherit; text-decoration: none; }
 }
 .links a { transition: color 0.3s ease; }
 .links a:hover, .links a:focus-visible { color: var(--ink-2); outline: none; }
-.links .glyph { color: var(--ink-3); margin-left: 4px; font-weight: 400; }
+.links .glyph { color: var(--ink-3); margin-left: 5px; vertical-align: -0.02em; }
 
 /* ---------- entrance ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
